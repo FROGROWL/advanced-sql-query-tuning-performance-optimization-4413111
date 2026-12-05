@@ -1,5 +1,4 @@
-ARG VARIANT=3.11-bookworm
-FROM https://microsoft.com{VARIANT}
+FROM python:3.11-bookworm
 
 ENV PYTHONUNBUFFERED=1
 
