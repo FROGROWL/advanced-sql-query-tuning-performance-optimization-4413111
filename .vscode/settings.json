@@ -1,14 +1,12 @@
 {
   "sqltools.useNodeRuntime": "/usr/bin/node",
+  "sqltools.autoConnectTo": "Course Postgres",
   "sqltools.connections": [
     {
       "name": "Course Postgres",
       "driver": "PostgreSQL",
-      "server": "db",
-      "port": 5432,
-      "database": "postgres",
-      "username": "postgres",
-      "password": "postgres"
+      "connectString": "postgresql://postgres:postgres@db:5432/postgres?sslmode=disable",
+      "previewLimit": 50
     }
   ]
 }
