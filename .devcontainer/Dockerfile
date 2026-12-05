@@ -3,7 +3,11 @@ FROM python:3.11-bookworm
 ENV PYTHONUNBUFFERED=1
 
 RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
-    && apt-get -y install --no-install-recommends postgresql-client nodejs \
+    && apt-get -y install --no-install-recommends postgresql-client nodejs sudo \
+    && groupadd --gid 1000 vscode \
+    && useradd --uid 1000 --gid 1000 -m vscode \
+    && echo "vscode ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/vscode \
+    && chmod 0440 /etc/sudoers.d/vscode \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt /tmp/pip-tmp/
